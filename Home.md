@@ -46,6 +46,8 @@ Running out of time for detailing how to perform the associated "make install", 
 
 Hope this information will excite a few hard-core developers.
 
+BEWARE -  I have not applied the information above to determine that it works properly.  More information to come.
+
 
 
 
