@@ -1,4 +1,4 @@
-# The Infamous C Runtime 0 (crt0.o) File
+# The Infamous Mac C Runtime 0 (crt0.o) File
 
 Have you noticed simple to apply GNU configure flags to statically link executables fail for more sophisticated software package distributions? Have you compiled code that complains about crt0.o not being found? You are not alone. You really have to go out of your way to flexibly force static linking of compound packages in a Mac environment.
 
