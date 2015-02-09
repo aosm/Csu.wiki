@@ -4,11 +4,11 @@ Have you noticed simple to apply GNU configure flags to statically link executab
 
 Other than posting the source code, Apple has made it extremely difficult to compile statically linked executables for portability reasons.  An understandable endeaver... However, at times at the cost of trading off portability, security and possible optimization reasons may require building monolithic statically-linked executables. Additionally building a cross compiler toolchain on a Mac requires the infamous crt0.o used to load programs into the OS for execution.  Having a functioning "C RunTime 0" object file is a critical step for bootstrapping a cross compiler using libc.
 
-Through pure happenstance after trying to build a GNU cross compiler on a Mac a year ago, I ran across Apple's [complete listing](http://www.opensource.apple.com/source/Csu/) complete listing of different Csu packages - may as well be called "crime scene unit" for compiling static executable packages, probably called "C static ???". Additionally, upon examination of Apple's [Open Source Homepage](http://www.opensource.apple.com/) it is possible to deduce which OS versions uses which Csu-XX package. In a nutshell, OSX 10.6 - 10.9 use Csu-79. Yosemite (10.0) starts to use Csu-85.
+Through pure happenstance after trying to build a GNU cross compiler on a Mac a year ago, I ran across Apple's [complete listing](http://www.opensource.apple.com/source/Csu/) complete listing of different Csu packages - may as well be called "crime scene unit" for compiling static executable packages, probably called "C static ???". Additionally, upon examination of Apple's [Open Source Homepage](http://www.opensource.apple.com/) it is possible to deduce which OS versions uses which Csu-XX package. In a nutshell, OSX 10.6 - 10.9 use Csu-79. Yosemite (10.0) uses Csu-85.
 
-When you unbundle say a Csu-85 package using "tar xvzf Csu-85.tar.gz", you will notice a dearth of documentation, and the the all important UNIX assembly source code file called start.s. Inside the file is an include reference to Availability.h. 
+When you unbundle say a Csu-85 package using "tar xvzf Csu-85.tar.gz", you will notice a complete lack of documentation, and the the all important UNIX assembly source code file called start.s. Inside the file is an include reference to Availability.h. 
 
-With a little educated guesswork and applying the UNIX find command, I deduced two missing headers for my 10.10 environment where located within the 10.10 SDK, /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.10.sdk/usr/include.  Different OSX SDKs are likely to have slightly different "Availability.h" and "AvailabilityInternal.h". The complete list assembly and C files in Csu-85 are:
+With a little educated guesswork and applying the UNIX find command, I deduced two missing headers for my 10.10 environment where located within the 10.10 SDK, /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.10.sdk/usr/include. Different OSX SDKs are likely to have slightly different "Availability.h" and "AvailabilityInternal.h". The complete list assembly and C files in Csu-85 are:
 
 * start.s
 * dyld_glue.s
@@ -16,6 +16,8 @@ With a little educated guesswork and applying the UNIX find command, I deduced t
 * crt.c
 * icplusplus.c
 * lazy_dylib_loader.c
+
+FYSA - There might be a relationship between "CarbonHeaders" and Csu-XX because the two headers above are in http://www.opensource.apple.com/source/CarbonHeaders/CarbonHeaders-18.1.  Not sure if connecting these dots will pan out any useful information.
 
 To get the code to compile, the Mac assembler (as) needs to know where the header files are to be found using the -I flag. To romance the Makefile to get the assembler produce desired linking objects, try executing "make ARCH_CFLAGS=-I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.10.sdk/usr/include" within the Csu-85 directory. The following new files will appear:
 
