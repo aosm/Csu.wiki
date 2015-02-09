@@ -32,7 +32,7 @@ To get the code to compile, the Mac assembler (as) needs to know where the heade
 * gcrt1.o
 * lazydylib1.o
 
-Running out of time for detailing how to perform the associated "make install", that will rename a few files above resulting in the following object files having been created: 
+Running out of time for detailing how to perform the associated "make install", which will rename a few files above creating the following object files: 
 
 * bundle1.o
 * crt0.o
